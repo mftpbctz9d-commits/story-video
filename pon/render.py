@@ -7,11 +7,12 @@ try:
     import sh11;MD[11]=sh11
     import sh21;MD[21]=sh21
 except ImportError:pass
-try:
-    import lines3,sh31;MD[31]=sh31
-except ImportError as e:print('no31',e)
+import lines3,importlib
+for _n in(5,6,31,32,41,42):
+    if os.path.exists(f'sh{_n}.py'):MD[_n]=importlib.import_module(f'sh{_n}')
+NEW=(5,6,31,32,41,42)
 FPS=30;COL={'Л':(1,.80,.26),'У':(.64,.82,1),'Г':(1,.56,.50),'З':(.88,.74,1),'Р':(.72,.95,.66),'С':(1,.36,.32),'П':(1,.70,.42),'N':(1,.82,.25),'O':(.6,.9,1)}
-SPK=dict(a='Л',b='У',c='Г',d='З',e='Р',f='С',g='П',h='У',i='Л',j='Г',x='N',y='O',q='Л',u='O',k='У',r='N',p='N',o='O')
+SPK=dict(a='Л',b='У',c='Г',d='З',e='Р',f='С',g='П',h='У',i='Л',j='Г',x='N',y='O',q='Л',u='O',k='У',r='N',p='N',o='O',v='N',w='З',m='Р',t='П',l='N',n='O',s='С',z='П')
 def setup(n):
     ls,V,D=audio.lines(n);w=lambda l,i:ls[l]['words'][i][1];z=lambda l:ls[l]['t1'];m_=MD[n];C=getattr(m_,f'cuts{n}')(n,w,z);env={}
     for (l,_),(t0,y) in zip(audio.EP[n],V):k=audio.SR//FPS;m=len(y)//k;e=np.sqrt((y[:m*k].reshape(m,k)**2).mean(1));env[l]=(t0,np.clip(e/(np.percentile(e,92)+1e-6),0,1))
@@ -64,6 +65,8 @@ class Rn:
             if t0<=T<t0+.7:e=am*math.exp(-(T-t0)*6);sx+=e*math.sin(T*97);sy+=e*math.cos(T*83)
         a.push(540+sx,960+sy,1.04 if (sx or sy) else 1);a.c.translate(-540,-960);s.C[i][1](a,t,t/d,d);a.pop();s.S.flush();s.L.flush();im=cv2.cvtColor(s.buf,cv2.COLOR_BGRA2RGB);l=cv2.cvtColor(s.lb,cv2.COLOR_BGRA2RGB)
         if l.any():im=cv2.add(im,cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(l,(0,0),3),(W,H),interpolation=cv2.INTER_LINEAR),alpha=.72))
+        if s.n in NEW:
+            q=cv2.resize(im,(W//6,H//6),interpolation=cv2.INTER_AREA);q=cv2.subtract(q,(172,172,172,0));q=cv2.GaussianBlur(q,(0,0),9);im=cv2.add(im,cv2.convertScaleAbs(cv2.resize(q,(W,H),interpolation=cv2.INTER_LINEAR),alpha=1.0))
         im=cv2.multiply(im,GR[(f//3)%3],scale=1/250.);s.buf[...]=cv2.cvtColor(im,cv2.COLOR_RGB2BGRA);s.S.mark_dirty();a=A(s.S,0);a.amp=0;caption(a,s.caps,T,s.n);s.S.flush();return cv2.cvtColor(s.buf,cv2.COLOR_BGRA2RGB)
 if __name__=='__main__':
     n=int(sys.argv[1]);R_=Rn(n)

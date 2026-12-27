@@ -16,7 +16,7 @@ class A:
         s.l=light;s.st=[]
         if light is not None:light.set_line_cap(cairo.LINE_CAP_ROUND)
     def push(s,x=0,y=0,k=1.,r=0.,kx=1.,ky=1.):
-        s.c.save();s.c.translate(x,y);s.c.rotate(r);s.c.scale(k*kx,k*ky);s.st.append(s.k);s.k*=k
+        k=max(k,1e-3) if not isinstance(k,complex) else 1e-3;s.c.save();s.c.translate(x,y);s.c.rotate(r);s.c.scale(k*kx,k*ky);s.st.append(s.k);s.k*=k
     def pop(s):s.c.restore();s.k=s.st.pop()
     def j(s,p):
         s.i+=1;q=(s.i*37+s.boil*911)%8190;a=s.amp/s.k*min(1,s.k*1.6);return p[0]+_n[q]*a,p[1]+_n[q+1]*a

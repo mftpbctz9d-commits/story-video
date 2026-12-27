@@ -57,7 +57,8 @@ def voice(i):
             u0,u1=int((g0+.17)*SR),int((g0+.17+ex)*SR);q=480;m=seg[u0-q:u0]*np.linspace(1,0,q)+seg[u1-q:u1]*np.linspace(0,1,q);seg=np.concatenate([seg[:u0-q],m,seg[u1:]]);w=w[:j]+[(a_,b_-ex,c_-ex) for a_,b_,c_ in w[j:]]
         j-=1
     y=norm(hp(seg,70))
-    if f=='To':y=lp(norm(y,.12),1500);y=verb(norm(y,.14),.7,.22,1500)
+    if f in('S7',):y=pitch(y,.97);y=verb(norm(lp(y,2400),.12),1.2,.28,2400)
+    elif f=='To':y=lp(norm(y,.12),1500);y=verb(norm(y,.14),.7,.22,1500)
     elif f=='Tk':y=verb(norm(lp(y,2600),.13),.4,.16,2200)
     elif f[0] in 'US':y=pitch(y,.94);y=verb(norm(y+.3*lp(y,200),.125),.9,.17,2800)
     elif f[0]=='R':y=verb(norm(pitch(y,1.09),.12),.4,.09)
@@ -66,7 +67,7 @@ def voice(i):
     elif c=='d':
         tt=np.arange(len(y))/SR;y=bp(y*(.45+.55*np.sign(np.sin(2*np.pi*92*tt))),320,4200);y=np.round(norm(y)*26)/26;y=verb(norm(y,.12),.5,.25)
     elif c=='v':y=bp(y,380,3300);y=np.tanh(norm(y)*2.6)/2.2+bp(rs.randn(len(y)),900,5000)*.012;y=verb(norm(y,.12),.25,.08)
-    elif c=='n':y=verb(norm(y+.35*lp(y,190),.125),.25,.035)
+    elif c in 'nVQ':y=verb(norm(y+.35*lp(y,190),.125),.25,.035)
     else:y=verb(norm(y,.12),.45,.09)
     return comp(y),len(seg)/SR,w
 # ---- sfx
@@ -147,7 +148,7 @@ def build(n,cues,secs,D,V,warm=(),waltz=()):
     sm=lambda q,f:S.filtfilt(*S.butter(1,f,fs=SR),q)
     be=np.sqrt(sm((bed**2).mean(0),6).clip(1e-9));ve=np.zeros(N)
     for t,y in V:i=int(max(0,t-.06)*SR);j=min(N,int(t*SR)+len(y));ve[i:j]=np.sqrt((y**2).mean())
-    g=np.where(act>0,np.minimum(1,ve*.34/be),1.);g=sm(g,9).clip(0,1)
+    g=np.where(act>0,np.minimum(1,ve*.27/be),1.);g=sm(g,9).clip(0,1)
     x=np.stack([v,v])+bed*g
     x=x[:,:int(D*SR)];x[:,-int(.05*SR):]*=np.linspace(1,0,int(.05*SR));x=np.tanh(x*1.5)/1.2
     wavfile.write(f'out/mix{n}.wav',SR,(x.T/np.abs(x).max()*.93*32767).astype(np.int16))

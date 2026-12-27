@@ -1,4 +1,4 @@
-import render,lines,snd as audio,sys,numpy as np
+import lines3,render,lines,snd as audio,sys,numpy as np
 from scipy.io import wavfile
 import importlib
 if int(sys.argv[1])<9:importlib.reload(lines)
