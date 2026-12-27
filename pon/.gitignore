@@ -1,0 +1,8 @@
+__pycache__/
+out/
+scenes/
+*.log
+jobs.txt
+l*.txt
+one*.jpg
+sheet*.jpg
