@@ -8,9 +8,9 @@ try:
     import sh21;MD[21]=sh21
 except ImportError:pass
 import lines3,importlib
-for _n in(5,6,31,32,41,42):
+for _n in(5,6,7,8,31,32,41,42):
     if os.path.exists(f'sh{_n}.py'):MD[_n]=importlib.import_module(f'sh{_n}')
-NEW=(5,6,31,32,41,42)
+NEW=(5,6,7,8,31,32,41,42)
 FPS=30;COL={'Л':(1,.80,.26),'У':(.64,.82,1),'Г':(1,.56,.50),'З':(.88,.74,1),'Р':(.72,.95,.66),'С':(1,.36,.32),'П':(1,.70,.42),'N':(1,.82,.25),'O':(.6,.9,1)}
 SPK=dict(a='Л',b='У',c='Г',d='З',e='Р',f='С',g='П',h='У',i='Л',j='Г',x='N',y='O',q='Л',u='O',k='У',r='N',p='N',o='O',v='N',w='З',m='Р',t='П',l='N',n='O',s='С',z='П')
 def setup(n):
